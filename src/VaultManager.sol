@@ -7,8 +7,8 @@ import "lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeab
 import "lib/openzeppelin-contracts-upgradeable/contracts/security/ReentrancyGuardUpgradeable.sol";
 import "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol";
 import "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol";
-import "../shared/PriceOracle.sol";
-import "./PINRCrypto.sol";
+import "./shared/PriceOracle.sol";
+import "./PINRCoin.sol";
 
 contract VaultManager is
     Initializable,
@@ -36,7 +36,7 @@ contract VaultManager is
     error OutstandingDebtExists();
     error NotInEmergencyMode();
 
-    PINRCrypto public PINR;
+    PINRCoin public PINR;
     PriceOracle public oracle;
 
     address public pendingOracle;
@@ -163,7 +163,7 @@ contract VaultManager is
         if (_pinr == address(0) || _oracle == address(0))
             revert InvalidAddress();
 
-        PINR = PINRCrypto(_pinr);
+        PINR = PINRCoin(_pinr);
         oracle = PriceOracle(_oracle);
         stabilityFeeRate = 200;
     }

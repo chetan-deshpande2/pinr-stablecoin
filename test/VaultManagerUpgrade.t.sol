@@ -2,8 +2,8 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../src/2-crypto/VaultManager.sol";
-import "../src/2-crypto/PINRCrypto.sol";
+import "../src/VaultManager.sol";
+import "../src/PINRCoin.sol";
 import "../src/shared/PriceOracle.sol";
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol";
@@ -14,7 +14,7 @@ contract VaultManagerV2 is VaultManager {
     constructor() {
         _disableInitializers();
     }
-    
+
     function version() external pure returns (string memory) {
         return "V2";
     }
@@ -24,7 +24,7 @@ contract VaultManagerUpgradeTest is Test {
     VaultManager public implementation;
     ERC1967Proxy public proxy;
     VaultManager public vaultManager; // The proxy cast as VaultManager
-    PINRCrypto public pinr;
+    PINRCoin public pinr;
     PriceOracle public oracle;
 
     address public owner = address(this);
@@ -32,7 +32,7 @@ contract VaultManagerUpgradeTest is Test {
 
     function setUp() public {
         // Deploy dependencies
-        pinr = new PINRCrypto();
+        pinr = new PINRCoin();
         oracle = new PriceOracle();
 
         // Deploy implementation
@@ -44,7 +44,7 @@ contract VaultManagerUpgradeTest is Test {
             (address(pinr), address(oracle))
         );
         proxy = new ERC1967Proxy(address(implementation), initData);
-        
+
         // Cast proxy to VaultManager interface
         vaultManager = VaultManager(address(proxy));
 

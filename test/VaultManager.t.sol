@@ -2,14 +2,14 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../src/2-crypto/PINRCrypto.sol";
-import "../src/2-crypto/VaultManager.sol";
+import "../src/PINRCoin.sol";
+import "../src/VaultManager.sol";
 import "../src/shared/PriceOracle.sol";
 import "../src/mocks/MockERC20.sol";
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 
 contract VaultManagerTest is Test {
-    PINRCrypto public pinr;
+    PINRCoin public pinr;
     VaultManager public vaultManager;
     PriceOracle public oracle;
     MockERC20 public weth;
@@ -27,7 +27,7 @@ contract VaultManagerTest is Test {
 
     function setUp() public {
         // Deploy contracts
-        pinr = new PINRCrypto();
+        pinr = new PINRCoin();
         oracle = new PriceOracle();
         weth = new MockERC20("Wrapped ETH", "WETH", 18);
         wbtc = new MockERC20("Wrapped BTC", "WBTC", 8);
@@ -512,7 +512,7 @@ contract VaultManagerTest is Test {
 // ========== EDGE CASES AND SECURITY TESTS ==========
 
 contract VaultManagerEdgeCasesTest is Test {
-    PINRCrypto public pinr;
+    PINRCoin public pinr;
     VaultManager public vaultManager;
     PriceOracle public oracle;
     MockERC20 public weth;
@@ -523,7 +523,7 @@ contract VaultManagerEdgeCasesTest is Test {
     address public attacker = address(0x666);
 
     function setUp() public {
-        pinr = new PINRCrypto();
+        pinr = new PINRCoin();
         oracle = new PriceOracle();
         weth = new MockERC20("Wrapped ETH", "WETH", 18);
 

@@ -5,11 +5,11 @@ import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 
 /**
- * @title PINRCrypto
+ * @title PINRCoin
  * @notice PINR Stablecoin - Crypto-Collateralized (CDP Model)
  * @dev Only the VaultManager can mint and burn tokens
  */
-contract PINRCrypto is ERC20, Ownable {
+contract PINRCoin is ERC20, Ownable {
     address public vaultManager;
 
     event VaultManagerSet(address indexed vaultManager);
@@ -19,7 +19,7 @@ contract PINRCrypto is ERC20, Ownable {
         _;
     }
 
-    constructor() ERC20("PINR Crypto", "PINR") Ownable(msg.sender) {}
+    constructor() ERC20("PINR Coin", "PINR") Ownable(msg.sender) {}
 
     /**
      * @notice Set the vault manager address

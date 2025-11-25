@@ -1,10 +1,10 @@
+```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
 import "forge-std/Script.sol";
-import "../src/2-crypto/PINRCrypto.sol";
-import "../src/2-crypto/VaultManager.sol";
-import "../src/shared/PriceOracle.sol";
+import "../src/VaultManager.sol";
+import "../src/PINRCoin.sol";
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 
 contract DeployUUPS is Script {
@@ -13,7 +13,7 @@ contract DeployUUPS is Script {
         vm.startBroadcast(deployerPrivateKey);
 
         // 1. Deploy Dependencies
-        PINRCrypto pinr = new PINRCrypto();
+        PINRCoin pinr = new PINRCoin();
         console.log("PINR Token deployed at:", address(pinr));
 
         PriceOracle oracle = new PriceOracle();
