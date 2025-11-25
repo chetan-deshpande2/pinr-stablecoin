@@ -4,7 +4,7 @@ pragma solidity ^0.8.20;
 import "forge-std/Script.sol";
 import "../src/PINRCoin.sol";
 import "../src/VaultManager.sol";
-import "../src/PriceOracle.sol";
+import "../src/shared/PriceOracle.sol";
 import "../src/mocks/MockERC20.sol";
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 

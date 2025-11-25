@@ -1,4 +1,3 @@
-```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
@@ -21,7 +20,10 @@ contract DeployUUPS is Script {
 
         // 2. Deploy Implementation
         VaultManager implementation = new VaultManager();
-        console.log("VaultManager Implementation deployed at:", address(implementation));
+        console.log(
+            "VaultManager Implementation deployed at:",
+            address(implementation)
+        );
 
         // 3. Encode Initialization Data
         bytes memory initData = abi.encodeCall(
